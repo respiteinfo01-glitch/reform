@@ -18,8 +18,8 @@ function render_youtube_featured_videos() {
     /* おすすめ動画セクション */
     .featured-videos-section {
         max-width: 1200px;
-        margin: 40px auto;
-        padding: 0 20px;
+        margin: 50px auto;
+        padding: 0 24px;
         font-family: 'Segoe UI', 'Helvetica Neue', 'Noto Sans JP', -apple-system, sans-serif;
     }
 
@@ -27,43 +27,47 @@ function render_youtube_featured_videos() {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        margin-bottom: 24px;
-        padding-bottom: 16px;
-        border-bottom: 2px solid #e2e8f0;
+        margin-bottom: 30px;
     }
 
     .featured-videos-title {
-        font-size: 24px;
+        font-style: normal;
         font-weight: 700;
-        color: #1e293b;
-        letter-spacing: 2px;
+        font-size: 22px;
+        color: #000000;
+        letter-spacing: 1px;
         margin: 0;
+        padding: 0;
     }
 
     .nav-arrows {
         display: flex;
-        gap: 8px;
+        gap: 12px;
     }
 
     .nav-arrow {
-        width: 40px;
-        height: 40px;
-        border: 2px solid #e2e8f0;
-        background: white;
-        border-radius: 50%;
+        width: 44px;
+        height: 44px;
+        border: 1px solid #d1d5db;
+        background: #ffffff;
+        border-radius: 4px;
         cursor: pointer;
         display: flex;
         align-items: center;
         justify-content: center;
-        transition: all 0.3s ease;
-        font-size: 18px;
-        color: #64748b;
+        transition: all 0.2s ease;
+        font-size: 16px;
+        color: #374151;
     }
 
     .nav-arrow:hover {
-        border-color: #6366f1;
-        color: #6366f1;
-        background: #f0f9ff;
+        border-color: #9ca3af;
+        background: #f9fafb;
+        color: #111827;
+    }
+
+    .nav-arrow:active {
+        background: #f3f4f6;
     }
 
     /* 動画カルーセル */
@@ -74,10 +78,10 @@ function render_youtube_featured_videos() {
 
     .videos-carousel {
         display: flex;
-        gap: 20px;
+        gap: 24px;
         overflow-x: auto;
         scroll-behavior: smooth;
-        padding-bottom: 16px;
+        padding: 8px 4px 20px 4px;
         -webkit-overflow-scrolling: touch;
         scrollbar-width: none;
         -ms-overflow-style: none;
@@ -93,31 +97,36 @@ function render_youtube_featured_videos() {
         text-decoration: none;
         color: inherit;
         transition: transform 0.3s ease;
+        display: block;
     }
 
     .video-card:hover {
-        transform: translateY(-4px);
+        transform: translateY(-6px);
     }
 
     .video-thumbnail-container {
         position: relative;
         width: 100%;
         aspect-ratio: 16 / 9;
-        border-radius: 8px;
+        border-radius: 4px;
         overflow: hidden;
-        background: #f1f5f9;
-        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        background: #e5e7eb;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .video-card:hover .video-thumbnail-container {
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
     }
 
     .video-thumbnail {
         width: 100%;
         height: 100%;
         object-fit: cover;
-        transition: transform 0.3s ease;
+        transition: transform 0.4s ease;
     }
 
     .video-card:hover .video-thumbnail {
-        transform: scale(1.05);
+        transform: scale(1.08);
     }
 
     /* 再生ボタンオーバーレイ */
@@ -126,39 +135,38 @@ function render_youtube_featured_videos() {
         top: 50%;
         left: 50%;
         transform: translate(-50%, -50%);
-        width: 60px;
-        height: 60px;
-        background: rgba(0, 0, 0, 0.7);
+        width: 56px;
+        height: 56px;
+        background: rgba(0, 0, 0, 0.75);
         border-radius: 50%;
         display: flex;
         align-items: center;
         justify-content: center;
         transition: all 0.3s ease;
-        opacity: 0.9;
     }
 
     .video-card:hover .play-button-overlay {
         background: #ff0000;
         transform: translate(-50%, -50%) scale(1.1);
-        opacity: 1;
     }
 
     .play-icon {
         width: 0;
         height: 0;
         border-style: solid;
-        border-width: 10px 0 10px 18px;
-        border-color: transparent transparent transparent white;
-        margin-left: 4px;
+        border-width: 9px 0 9px 16px;
+        border-color: transparent transparent transparent #ffffff;
+        margin-left: 3px;
     }
 
     /* 動画タイトル */
     .video-title {
-        margin-top: 12px;
+        margin-top: 14px;
+        font-style: normal;
+        font-weight: 700;
         font-size: 14px;
-        font-weight: 600;
-        color: #1e293b;
-        line-height: 1.5;
+        color: #000000;
+        line-height: 1.6;
         display: -webkit-box;
         -webkit-line-clamp: 2;
         -webkit-box-orient: vertical;
@@ -167,64 +175,97 @@ function render_youtube_featured_videos() {
     }
 
     .video-card:hover .video-title {
-        color: #6366f1;
+        color: #000000;
+        text-decoration: underline;
     }
 
     .video-divider {
-        width: 40px;
-        height: 3px;
-        background: #6366f1;
-        margin-top: 10px;
+        width: 32px;
+        height: 2px;
+        background: #000000;
+        margin-top: 12px;
         transition: width 0.3s ease;
     }
 
     .video-card:hover .video-divider {
-        width: 60px;
+        width: 50px;
     }
 
     /* レスポンシブ対応 */
     @media (max-width: 768px) {
         .featured-videos-section {
             padding: 0 16px;
+            margin: 40px auto;
         }
 
         .featured-videos-title {
             font-size: 18px;
-            letter-spacing: 1px;
         }
 
         .video-card {
-            flex: 0 0 240px;
+            flex: 0 0 220px;
+        }
+
+        .videos-carousel {
+            gap: 16px;
         }
 
         .nav-arrows {
-            display: none;
+            gap: 8px;
+        }
+
+        .nav-arrow {
+            width: 38px;
+            height: 38px;
+            font-size: 14px;
         }
 
         .play-button-overlay {
-            width: 50px;
-            height: 50px;
+            width: 48px;
+            height: 48px;
         }
 
         .play-icon {
-            border-width: 8px 0 8px 14px;
-        }
-    }
-
-    @media (max-width: 480px) {
-        .video-card {
-            flex: 0 0 200px;
+            border-width: 7px 0 7px 12px;
         }
 
         .video-title {
             font-size: 13px;
+            margin-top: 10px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .featured-videos-section {
+            margin: 30px auto;
+        }
+
+        .featured-videos-title {
+            font-size: 16px;
+        }
+
+        .video-card {
+            flex: 0 0 180px;
+        }
+
+        .videos-carousel {
+            gap: 12px;
+        }
+
+        .video-title {
+            font-size: 12px;
+            -webkit-line-clamp: 2;
+        }
+
+        .video-divider {
+            margin-top: 8px;
         }
     }
     </style>
 
     <section class="featured-videos-section">
         <div class="featured-videos-header">
-            <h2 class="featured-videos-title">おすすめ動画</h2>
+            <h2 class="featured-videos-title">オススメ動画</h2>
             <div class="nav-arrows">
                 <button class="nav-arrow nav-prev" onclick="scrollVideosWithLoop(-1)" aria-label="前へ">
                     &#10094;
