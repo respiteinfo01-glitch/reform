@@ -1,3 +1,19 @@
+<!--
+    WordPress ショートコード用スニペット
+    使用方法: 以下のPHPコードをfunctions.phpまたはCode Snippetsプラグインに追加してください
+
+    // ショートコード登録
+    function reform_loan_simulator_shortcode() {
+        ob_start();
+        ?>
+        [ここにHTMLコンテンツ全体を貼り付け]
+        <?php
+        return ob_get_clean();
+    }
+    add_shortcode('reform_loan_simulator', 'reform_loan_simulator_shortcode');
+
+    // 固定ページでの使用: [reform_loan_simulator]
+-->
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -785,6 +801,113 @@
                 right: 20px;
             }
         }
+
+        /* カルーセル */
+        .carousel-container {
+            position: relative;
+            overflow: hidden;
+            padding: 0 50px;
+        }
+
+        .carousel-track {
+            display: flex;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .carousel-slide {
+            min-width: 100%;
+            padding: 0 10px;
+            box-sizing: border-box;
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 44px;
+            height: 44px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .carousel-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-50%) scale(1.1);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .carousel-btn:active {
+            transform: translateY(-50%) scale(0.95);
+        }
+
+        .carousel-btn-prev {
+            left: 0;
+        }
+
+        .carousel-btn-next {
+            right: 0;
+        }
+
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .carousel-dot {
+            width: 12px;
+            height: 12px;
+            background: var(--border);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .carousel-dot:hover {
+            background: var(--primary-light);
+        }
+
+        .carousel-dot.active {
+            background: var(--primary);
+            transform: scale(1.2);
+        }
+
+        /* カルーセル レスポンシブ */
+        @media (max-width: 768px) {
+            .carousel-container {
+                padding: 0 40px;
+            }
+
+            .carousel-btn {
+                width: 36px;
+                height: 36px;
+                font-size: 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .carousel-container {
+                padding: 0 35px;
+            }
+
+            .carousel-btn {
+                width: 30px;
+                height: 30px;
+                font-size: 14px;
+            }
+        }
     </style>
 </head>
 <body>
@@ -1022,49 +1145,79 @@
             </div>
         </div>
 
-        <!-- ヒントセクション -->
+        <!-- ヒントセクション（カルーセル） -->
         <div class="tips-section">
             <div class="card tips-card">
                 <div class="tips-header">
                     <span class="tips-icon">💡</span>
                     <h2 class="tips-title">賢いリフォームローン活用術</h2>
                 </div>
-                <div class="tips-grid">
-                    <div class="tip-item">
-                        <div class="tip-title">
-                            <span>🏦</span>
-                            <span>金利の比較検討</span>
+
+                <!-- カルーセル -->
+                <div class="carousel-container" id="tipsCarousel">
+                    <button class="carousel-btn carousel-btn-prev" onclick="carouselPrev()" aria-label="前へ">←</button>
+                    <button class="carousel-btn carousel-btn-next" onclick="carouselNext()" aria-label="次へ">→</button>
+
+                    <div class="carousel-track" id="carouselTrack">
+                        <!-- スライド1 -->
+                        <div class="carousel-slide">
+                            <div class="tip-item">
+                                <div class="tip-title">
+                                    <span>🏦</span>
+                                    <span>金利の比較検討</span>
+                                </div>
+                                <div class="tip-text">
+                                    複数の金融機関で見積もりを取り、最も有利な条件を選びましょう。銀行だけでなく、信用金庫や住宅金融支援機構なども検討してみてください。
+                                </div>
+                            </div>
                         </div>
-                        <div class="tip-text">
-                            複数の金融機関で見積もりを取り、最も有利な条件を選びましょう
+
+                        <!-- スライド2 -->
+                        <div class="carousel-slide">
+                            <div class="tip-item">
+                                <div class="tip-title">
+                                    <span>⏰</span>
+                                    <span>返済期間の最適化</span>
+                                </div>
+                                <div class="tip-text">
+                                    月々の負担と総利息のバランスを考慮して期間を設定しましょう。短い期間は利息が少なくなりますが、月々の負担は増えます。
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- スライド3 -->
+                        <div class="carousel-slide">
+                            <div class="tip-item">
+                                <div class="tip-title">
+                                    <span>💰</span>
+                                    <span>ボーナス返済の活用</span>
+                                </div>
+                                <div class="tip-text">
+                                    安定した収入がある場合は、ボーナス返済を活用することで返済期間の短縮に効果的です。ただし、ボーナスが減少するリスクも考慮しましょう。
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- スライド4 -->
+                        <div class="carousel-slide">
+                            <div class="tip-item">
+                                <div class="tip-title">
+                                    <span>📈</span>
+                                    <span>繰上返済の検討</span>
+                                </div>
+                                <div class="tip-text">
+                                    余裕がある時は繰上返済で総利息を大幅に削減できます。期間短縮型と返済額軽減型があるので、目的に応じて選びましょう。
+                                </div>
+                            </div>
                         </div>
                     </div>
-                    <div class="tip-item">
-                        <div class="tip-title">
-                            <span>⏰</span>
-                            <span>返済期間の最適化</span>
-                        </div>
-                        <div class="tip-text">
-                            月々の負担と総利息のバランスを考慮して期間を設定しましょう
-                        </div>
-                    </div>
-                    <div class="tip-item">
-                        <div class="tip-title">
-                            <span>💰</span>
-                            <span>ボーナス返済の活用</span>
-                        </div>
-                        <div class="tip-text">
-                            安定した収入がある場合は、返済期間の短縮に効果的です
-                        </div>
-                    </div>
-                    <div class="tip-item">
-                        <div class="tip-title">
-                            <span>📈</span>
-                            <span>繰上返済の検討</span>
-                        </div>
-                        <div class="tip-text">
-                            余裕がある時は繰上返済で総利息を大幅に削減できます
-                        </div>
+
+                    <!-- ドットインジケーター -->
+                    <div class="carousel-dots" id="carouselDots">
+                        <button class="carousel-dot active" onclick="goToSlide(0)" aria-label="スライド1"></button>
+                        <button class="carousel-dot" onclick="goToSlide(1)" aria-label="スライド2"></button>
+                        <button class="carousel-dot" onclick="goToSlide(2)" aria-label="スライド3"></button>
+                        <button class="carousel-dot" onclick="goToSlide(3)" aria-label="スライド4"></button>
                     </div>
                 </div>
             </div>
@@ -1114,11 +1267,85 @@
         let lastCalculation = null;
         let isCalculating = false;
 
+        // カルーセル用変数
+        let currentSlide = 0;
+        const totalSlides = 4;
+
         // 初期化
         document.addEventListener('DOMContentLoaded', function() {
             setupEventListeners();
             updateProgress();
+            initCarousel();
         });
+
+        // カルーセル初期化
+        function initCarousel() {
+            updateCarousel();
+
+            // スワイプ対応（タッチデバイス用）
+            const carousel = document.getElementById('tipsCarousel');
+            let startX = 0;
+            let endX = 0;
+
+            carousel.addEventListener('touchstart', function(e) {
+                startX = e.touches[0].clientX;
+            }, { passive: true });
+
+            carousel.addEventListener('touchend', function(e) {
+                endX = e.changedTouches[0].clientX;
+                const diff = startX - endX;
+
+                if (Math.abs(diff) > 50) {
+                    if (diff > 0) {
+                        carouselNext();
+                    } else {
+                        carouselPrev();
+                    }
+                }
+            }, { passive: true });
+        }
+
+        // 次のスライドへ（終点で最初に戻る）
+        function carouselNext() {
+            currentSlide++;
+            if (currentSlide >= totalSlides) {
+                currentSlide = 0; // 終点で最初に戻る（ループ）
+            }
+            updateCarousel();
+        }
+
+        // 前のスライドへ（最初で最後に戻る）
+        function carouselPrev() {
+            currentSlide--;
+            if (currentSlide < 0) {
+                currentSlide = totalSlides - 1; // 最初で最後に戻る（ループ）
+            }
+            updateCarousel();
+        }
+
+        // 特定のスライドへ移動
+        function goToSlide(index) {
+            currentSlide = index;
+            updateCarousel();
+        }
+
+        // カルーセル表示更新
+        function updateCarousel() {
+            const track = document.getElementById('carouselTrack');
+            const dots = document.querySelectorAll('.carousel-dot');
+
+            // スライド位置を更新
+            track.style.transform = `translateX(-${currentSlide * 100}%)`;
+
+            // ドットのアクティブ状態を更新
+            dots.forEach((dot, index) => {
+                if (index === currentSlide) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        }
 
         // イベントリスナーの設定
         function setupEventListeners() {
@@ -1170,6 +1397,13 @@
                 }
                 if (e.key === 'Escape') {
                     closeHelp();
+                }
+                // 矢印キーでカルーセル操作
+                if (e.key === 'ArrowLeft') {
+                    carouselPrev();
+                }
+                if (e.key === 'ArrowRight') {
+                    carouselNext();
                 }
             });
         }
